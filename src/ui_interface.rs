@@ -221,6 +221,8 @@ pub fn use_texture_render() -> bool {
 
 #[inline]
 pub fn is_option_fixed(key: &str) -> bool {
+    #[cfg(target_os = "android")]
+    if key == "approve-mode" { return true; }
     config::OVERWRITE_DISPLAY_SETTINGS
         .read()
         .unwrap()

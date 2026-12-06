@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.carriez.flutter_hbb">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:node="remove" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
@@ -16,7 +15,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" tools:node="remove" />
+    <uses-permission android:name="android.permission.CAMERA" tools:node="remove" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <queries>
@@ -27,29 +27,20 @@
     </queries>
 
     <application
-        android:name=".MainApplication"
+        android:name="com.carriez.flutter_hbb.MainApplication"
         android:icon="@mipmap/ic_launcher"
-        android:label="RustDesk"
-        android:roundIcon="@mipmap/ic_launcher"
+        android:label="Puerta Verbal Remote Control"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
         android:supportsRtl="true">
 
-        <receiver
-            android:name=".BootReceiver"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter android:priority="1000">
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
-                <!--ACTION_BOOT_COMPLETED for debug test on no root device-->
-                <action android:name="com.carriez.flutter_hbb.DEBUG_BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
 
         <service
-            android:name=".InputService"
+            android:name="com.carriez.flutter_hbb.InputService"
             android:enabled="true"
             android:exported="false"
-            android:label="RustDesk Input"
+            android:label="Puerta Verbal Remote Control"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
@@ -61,7 +52,7 @@
         </service>
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.carriez.flutter_hbb.MainActivity"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode|navigation"
             android:exported="true"
             android:hardwareAccelerated="true"
@@ -84,12 +75,12 @@
         </activity>
 
         <activity
-            android:name=".PermissionRequestTransparentActivity"
+            android:name="com.carriez.flutter_hbb.PermissionRequestTransparentActivity"
             android:excludeFromRecents="true"
             android:theme="@style/Transparent" />
 
         <service
-            android:name=".MainService"
+            android:name="com.carriez.flutter_hbb.MainService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="specialUse|mediaProjection|microphone">
@@ -99,7 +90,7 @@
         </service>
 
         <service
-            android:name=".FloatingWindowService"
+            android:name="com.carriez.flutter_hbb.FloatingWindowService"
             android:enabled="true" />
 
         <!--

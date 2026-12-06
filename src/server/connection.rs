@@ -3037,7 +3037,8 @@ impl Connection {
             let is_logon = || crate::platform::is_prelogin();
 
             let allow_logon_screen_password =
-                crate::get_builtin_option(keys::OPTION_ALLOW_LOGON_SCREEN_PASSWORD) == "Y"
+                !cfg!(target_os = "android")
+                    && crate::get_builtin_option(keys::OPTION_ALLOW_LOGON_SCREEN_PASSWORD) == "Y"
                     && is_logon();
 
             if (password::approve_mode() == ApproveMode::Click && !allow_logon_screen_password)
