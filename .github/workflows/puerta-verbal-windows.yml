@@ -1,0 +1,10 @@
+name: Puerta Verbal Windows
+on:
+  push:
+    branches: [puerta-verbal-1.5.3]
+jobs:
+  windows:
+    uses: ./.github/workflows/flutter-build.yml
+    with:
+      upload-artifact: true
+      publish-update-metadata: false
